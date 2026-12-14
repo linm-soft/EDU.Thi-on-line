@@ -1,0 +1,79 @@
+﻿<Window x:Class="OnlineQuiz.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        xmlns:local="clr-namespace:OnlineQuiz"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="550" Width="950">
+    <TabControl>
+        <!-- A2.1: Thẻ 1 dành cho Bạn B -->
+        <TabItem Header="Làm bài">
+            <Grid>
+                <TextBlock Text="Khu vực thiết kế của Bạn B" 
+                           HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Gray"/>
+            </Grid>
+        </TabItem>
+
+        <!-- A2.1: Thẻ 2 dành cho Bạn A -->
+        <TabItem Header="Quản lý đề">
+            <!-- A2.2: Chia làm 2 cột bằng nhau -->
+            <Grid Margin="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- A2.3: Bảng câu hỏi bên trái -->
+                <DataGrid x:Name="dgCauHoi" Grid.Column="0" Margin="0,0,10,0"
+                          AutoGenerateColumns="True"
+                          IsReadOnly="True"
+                          GridLinesVisibility="All"
+                          AlternatingRowBackground="#F0F4F8"
+                          SelectionMode="Single"
+                          SelectionUnit="FullRow"
+                          SelectionChanged="dgCauHoi_SelectionChanged"/>
+
+                <!-- A2.4: Form nhập bên phải -->
+                <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                    <TextBlock Text="Nội dung câu hỏi:" FontWeight="SemiBold"/>
+                    <TextBox x:Name="txtNoiDung" Height="65" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,3,0,8"/>
+
+                    <TextBlock Text="Link ảnh (ImagePath):" FontWeight="SemiBold"/>
+                    <TextBox x:Name="txtAnh" Height="25" Margin="0,3,0,8"/>
+
+                    <TextBlock Text="Đáp án A:" FontWeight="SemiBold"/>
+                    <TextBox x:Name="txtA" Height="25" Margin="0,3,0,8"/>
+
+                    <TextBlock Text="Đáp án B:" FontWeight="SemiBold"/>
+                    <TextBox x:Name="txtB" Height="25" Margin="0,3,0,8"/>
+
+                    <TextBlock Text="Đáp án C:" FontWeight="SemiBold"/>
+                    <TextBox x:Name="txtC" Height="25" Margin="0,3,0,8"/>
+
+                    <TextBlock Text="Đáp án D:" FontWeight="SemiBold"/>
+                    <TextBox x:Name="txtD" Height="25" Margin="0,3,0,8"/>
+
+                    <!-- A2.5: Ô chọn đáp án đúng -->
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,15">
+                        <TextBlock Text="Đáp án đúng:" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <ComboBox x:Name="cboDung" Width="80" Height="25">
+                            <sys:String>A</sys:String>
+                            <sys:String>B</sys:String>
+                            <sys:String>C</sys:String>
+                            <sys:String>D</sys:String>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <!-- A2.6: Ba nút Thêm, Sửa, Xóa -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Button Content="Thêm" Width="85" Height="32" Margin="0,0,12,0" Click="BtnThem_Click"/>
+                        <Button Content="Sửa" Width="85" Height="32" Margin="0,0,12,0" Click="BtnSua_Click"/>
+                        <Button Content="Xóa" Width="85" Height="32" Click="BtnXoa_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </TabItem>
+    </TabControl>
+</Window>
