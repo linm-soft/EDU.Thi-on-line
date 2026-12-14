@@ -1,0 +1,83 @@
+﻿<Window x:Class="De_kiem_tra.AdminPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:De_kiem_tra"
+        mc:Ignorable="d"
+        Title="AdminPage" Height="450" Width="800">
+
+    <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3.2*"/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- BÊN TRÁI: DANH SÁCH -->
+        <GroupBox Header="Ngân hàng câu hỏi hiện tại" Grid.Column="0" Margin="5" Padding="5" FontSize="14" FontWeight="Bold">
+            <DataGrid x:Name="dgCauHoi" AutoGenerateColumns="False" IsReadOnly="True" 
+                      SelectionChanged="dgCauHoi_SelectionChanged" SelectionMode="Single"
+                      Background="White" RowHeight="30" FontSize="13" FontWeight="Normal">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                    <DataGridTextColumn Header="Nội dung câu hỏi" Binding="{Binding NoiDungText}" Width="*"/>
+                    <DataGridTextColumn Header="Ảnh" Binding="{Binding HinhAnhPath}" Width="120"/>
+                    <DataGridTextColumn Header="Đáp án đúng" Binding="{Binding DapAnDung}" Width="100"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+
+        <!-- BÊN PHẢI: FORM CẬP NHẬT -->
+        <GroupBox Header="Chi tiết câu hỏi" Grid.Column="1" Margin="5" Padding="10" FontSize="14" FontWeight="Bold">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="0,5,0,0" ><!--FontSize="13" FontWeight="Normal" -->
+
+                    <TextBlock Text="Nội dung câu hỏi:" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <TextBox x:Name="txtNoiDung" TextWrapping="Wrap" Height="60" Margin="0,0,0,10" Padding="5"/>
+
+                    <TextBlock Text="Hình ảnh minh họa (nếu có):" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <Grid Margin="0,0,0,5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="txtHinhAnhPath" IsReadOnly="True" VerticalContentAlignment="Center" Padding="5,0"/>
+                        <Button x:Name="btnChonAnh" Content="Chọn ảnh..." Grid.Column="1" Click="btnChonAnh_Click" Padding="12,5" Margin="5,0,0,0"/>
+                    </Grid>
+
+                    <Border BorderBrush="LightGray" BorderThickness="1" Height="140" Margin="0,0,0,10" Background="#F5F5F5" CornerRadius="3">
+                        <Image x:Name="imgPreview" Stretch="Uniform" Margin="5"/>
+                    </Border>
+
+                    <TextBlock Text="Đáp án A:" Margin="0,0,0,3"/>
+                    <TextBox x:Name="txtDapAnA" Margin="0,0,0,8" Padding="5,3"/>
+
+                    <TextBlock Text="Đáp án B:" Margin="0,0,0,3"/>
+                    <TextBox x:Name="txtDapAnB" Margin="0,0,0,8" Padding="5,3"/>
+
+                    <TextBlock Text="Đáp án C:" Margin="0,0,0,3"/>
+                    <TextBox x:Name="txtDapAnC" Margin="0,0,0,8" Padding="5,3"/>
+
+                    <TextBlock Text="Đáp án D:" Margin="0,0,0,3"/>
+                    <TextBox x:Name="txtDapAnD" Margin="0,0,0,8" Padding="5,3"/>
+
+                    <TextBlock Text="Đáp án ĐÚNG:" FontWeight="Bold" Margin="0,5,0,5"/>
+                    <ComboBox x:Name="cbDapAnDung" Margin="0,0,0,15" Padding="5,5">
+                        <ComboBoxItem Content="A"/>
+                        <ComboBoxItem Content="B"/>
+                        <ComboBoxItem Content="C"/>
+                        <ComboBoxItem Content="D"/>
+                    </ComboBox>
+
+                    <UniformGrid Columns="3" Height="38" Margin="0,5,0,0">
+                        <Button x:Name="btnThem" Content="Thêm mới" Click="btnThem_Click" Background="#E8F5E9" Margin="3" FontWeight="Bold"/>
+                        <Button x:Name="btnSua" Content="Sửa đổi" Click="btnSua_Click" Background="#FFFDE7" Margin="3" FontWeight="Bold"/>
+                        <Button x:Name="btnXoa" Content="Xóa bỏ" Click="btnXoa_Click" Background="#FFEBEE" Margin="3" FontWeight="Bold"/>
+                    </UniformGrid>
+
+                </StackPanel>
+            </ScrollViewer>
+        </GroupBox>
+    </Grid>
+
+</Window>
